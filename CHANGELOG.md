@@ -4,6 +4,15 @@ Tất cả thay đổi đáng chú ý của VTC Custom Behaviour được ghi �
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/),
 đánh số theo [Semantic Versioning](https://semver.org/lang/vi/).
 
+## [1.3.0] - 2026-12-02
+
+### Changed
+- `VtcongDependencyInstaller` trong Bootstrap: mỗi lần mở Editor đọc trường `vtcongDependencies`
+  trong `package.json` của mọi package `com.vtcong.*` đã cài và tự cài package phụ thuộc còn thiếu
+  qua git URL. Bỏ qua package đã nằm sẵn trong `Assets/`.
+- Bộ tự cập nhật biết thêm VTC Extensions, VTC Event, VTC FSM và VTC Weighted Randomizer.
+- Bỏ `CustomBehaviourDependencyInstaller`. VTC Singleton giờ được khai báo trong `vtcongDependencies`.
+
 ## [1.2.1] - 2026-10-26
 
 ### Fixed

@@ -81,13 +81,15 @@ Package Manager (xem mục cuối), chạy scene rồi xem kết quả hiện tr
 Unity Package Manager **không** phân giải được git URL khai báo trong trường
 `dependencies` của `package.json` — chỉ `manifest.json` của project mới nhận git URL.
 
-Nên package này kèm một assembly Editor nhỏ (`*.bootstrap`) chạy lúc editor khởi động:
-nó kiểm tra kiểu `Vtcong.Core.Singleton<T>` có tồn tại không, nếu không thì gọi
-`Client.Add(gitUrl)` để cài VTC Singleton. Assembly đó cố ý không tham chiếu tới
-assembly nào của package, để khi thiếu Singleton nó vẫn biên dịch được và chạy để sửa.
+Nên mỗi package `com.vtcong.*` khai báo phụ thuộc trong trường riêng `vtcongDependencies`
+của `package.json` (tên package, git URL, tên assembly runtime), và kèm một assembly Editor nhỏ
+(`*.bootstrap`) chạy lúc editor khởi động. `VtcongDependencyInstaller` trong đó đọc trường này
+ở mọi package `com.vtcong.*` đã cài, rồi gọi `Client.AddAndRemove` một lần cho các package còn
+thiếu. Phụ thuộc bắc cầu được cài ở lần reload tiếp theo. Assembly bootstrap cố ý không tham
+chiếu tới assembly nào khác, để khi đang thiếu phụ thuộc nó vẫn biên dịch được và chạy để sửa.
 
-Kiểm tra theo kiểu chứ không theo tên package, nên nếu bạn đã có VTC_Singleton nằm
-thẳng trong `Assets/` thì nó sẽ không cài trùng.
+Package phụ thuộc được coi là đã có nếu nó đã cài qua Package Manager hoặc assembly runtime của
+nó đã được nạp, nên nếu bạn để package đó nằm thẳng trong `Assets/` thì nó sẽ không cài trùng.
 
 Muốn khai báo tay thì thêm vào `Packages/manifest.json`:
 
