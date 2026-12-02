@@ -12,7 +12,11 @@
     "overrideReferences": false,
     "precompiledReferences": [],
     "autoReferenced": false,
-    "defineConstraints": [],
-    "versionDefines": [],
+    "defineConstraints": [
+        "VTC_HAS_SINGLETON"
+    ],
+    "versionDefines": [
+        { "name": "com.vtcong.singleton", "expression": "0.0.1", "define": "VTC_HAS_SINGLETON" }
+    ],
     "noEngineReferences": false
 }

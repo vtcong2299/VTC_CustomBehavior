@@ -88,8 +88,15 @@ của `package.json` (tên package, git URL, tên assembly runtime), và kèm m�
 thiếu. Phụ thuộc bắc cầu được cài ở lần reload tiếp theo. Assembly bootstrap cố ý không tham
 chiếu tới assembly nào khác, để khi đang thiếu phụ thuộc nó vẫn biên dịch được và chạy để sửa.
 
-Package phụ thuộc được coi là đã có nếu nó đã cài qua Package Manager hoặc assembly runtime của
-nó đã được nạp, nên nếu bạn để package đó nằm thẳng trong `Assets/` thì nó sẽ không cài trùng.
+Khi phụ thuộc còn thiếu, Unity tạm bỏ qua assembly runtime và editor của package (không báo lỗi
+biên dịch): asmdef khai báo `versionDefines` theo tên package phụ thuộc và chỉ biên dịch khi có
+`VTC_HAS_SINGLETON`. Nhờ vậy editor vẫn nạp lại được, bootstrap chạy và cài phụ thuộc; cài xong
+package biên dịch đầy đủ. Nếu thiếu bước này, lỗi biên dịch sẽ chặn bootstrap chạy.
+
+Phụ thuộc phải được cài **dưới dạng package** (git URL, hoặc thư mục trong `Packages/`). Nếu bạn
+chép VTC Singleton thẳng vào `Assets/`, bootstrap không cài trùng nhưng package này cũng không
+được biên dịch; khi đó thêm `VTC_HAS_SINGLETON` vào **Project Settings ▸ Player ▸ Scripting Define
+Symbols**.
 
 Muốn khai báo tay thì thêm vào `Packages/manifest.json`:
 

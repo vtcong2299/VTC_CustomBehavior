@@ -4,6 +4,13 @@ Tất cả thay đổi đáng chú ý của VTC Custom Behaviour được ghi �
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/),
 đánh số theo [Semantic Versioning](https://semver.org/lang/vi/).
 
+## [1.3.2] - 2026-12-02
+
+### Fixed
+- Cài bằng git URL vào project chưa có VTC Singleton thì Singleton được tự cài. Trước đây lỗi biên
+  dịch do thiếu Singleton chặn editor nạp lại, nên bộ tự cài không bao giờ chạy. Assembly runtime
+  và editor giờ chỉ biên dịch khi đã có package `com.vtcong.singleton`.
+
 ## [1.3.1] - 2026-12-02
 
 ### Fixed
