@@ -4,6 +4,12 @@ Tất cả thay đổi đáng chú ý của VTC Custom Behaviour được ghi �
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/),
 đánh số theo [Semantic Versioning](https://semver.org/lang/vi/).
 
+## [1.4.0] - 2026-12-02
+
+### Changed
+- `BehaviourManager` luôn là DontDestroyOnLoad (tách ra root nếu đang có parent). Trước đó manager đặt
+  trong scene bị hủy khi đổi scene và behaviour trên object DontDestroyOnLoad ngừng Update.
+
 ## [1.3.2] - 2026-12-02
 
 ### Fixed

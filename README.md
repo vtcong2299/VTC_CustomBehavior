@@ -68,8 +68,10 @@ Bật lại một behaviour đã tắt thì nó xếp cuối mức ưu tiên c�
 
 ## BehaviourManager
 
-Nên đặt sẵn một `BehaviourManager` trong scene. Nếu scene không có, behaviour đầu tiên được bật
-sẽ tự tạo một `[BehaviourManager]` (DontDestroyOnLoad) và Console báo một cảnh báo.
+Nên đặt sẵn một `BehaviourManager` trong scene đầu tiên. Manager luôn là DontDestroyOnLoad: nếu nằm
+dưới một object khác, nó được tách ra root trước, nên đặt nó trên một GameObject riêng. Scene sau có
+`BehaviourManager` riêng thì bản đó bị hủy, bản đầu tiên vẫn chạy. Nếu chưa có manager nào, behaviour
+đầu tiên được bật sẽ tự tạo một `[BehaviourManager]` và Console báo một cảnh báo.
 
 ## Examples
 

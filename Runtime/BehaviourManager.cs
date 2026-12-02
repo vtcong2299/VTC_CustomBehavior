@@ -20,8 +20,11 @@ namespace Vtcong.Core
         private static readonly Dictionary<Type, int> Orders = new();
         private static bool isQuitting;
 
+        // manager chết theo scene thì behaviour trên object DontDestroyOnLoad ngừng Update mà không báo gì
         public override void Init()
         {
+            if (transform.parent != null) transform.SetParent(null, true);
+            DontDestroyOnLoad(gameObject);
         }
 
         /// <summary>
